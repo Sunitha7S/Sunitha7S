@@ -9,11 +9,13 @@ as about the model inside it.
 ## Things I've built
 
 **[rag-compliance-assistant](https://github.com/Sunitha7S/rag-compliance-assistant)**
-A question-answering service over GDPR and EU AI Act documents, in English
-and German. It combines keyword and vector search, answers only from the
-documents it retrieved, and shows its sources. There's an evaluation set and
-a regression check in CI so retrieval quality doesn't quietly slip when I
-change something.
+A question-answering service over GDPR and EU AI Act documents. It compares
+keyword, vector and hybrid retrieval on a bilingual evaluation set, answers
+only from the documents it retrieved, and shows its sources — or abstains
+when the corpus cannot support an answer. A regression check in CI guards
+retrieval quality when I change something. German questions retrieve the
+right article with the multilingual embedder; answering them in German needs
+the optional LLM backend, and the README says so plainly.
 
 **[deepfake-platform](https://github.com/Sunitha7S/deepfake-platform)**
 An image and video analysis service built with FastAPI. Uploads go through a
@@ -23,16 +25,20 @@ starts. I wrote a small baseline classifier too, mainly as a floor to compare
 against.
 
 **[YOLO-PPE](https://github.com/Sunitha7S/YOLO-PPE)**
-Safety-gear detection for construction sites — helmets, vests, gloves and
-masks — using YOLO with a Django dashboard that logs violations as they
-happen. The training folder has my dataset preparation, training and
-evaluation scripts, including the precision/recall and mAP calculation.
+Safety-gear detection for construction sites — helmets and safety vests,
+including the missing-gear cases — using YOLO with a Django dashboard that
+logs detections as they happen. It is based on an MIT-licensed project by
+ApyCoder, whose weights came with it. The training folder has my dataset
+preparation, training and evaluation scripts, including the precision/recall
+and mAP calculation.
 
 **[Multimodal-Deepfake-detector](https://github.com/Sunitha7S/Multimodal-Deepfake-detector)**
-DeepTrust, a media-checking interface that looks at more than one signal at
-a time — the image itself, facial structure, video frames and audio — and
-explains where the signals agree or disagree instead of giving one bare
-score. Built with React and TypeScript.
+DeepTrust, a media-checking interface built with React and TypeScript. A
+vision model inspects an uploaded image and returns a trust score with
+findings and flagged regions, shown next to the score instead of as one
+bare number. There is no trained deepfake model in it yet, and some panels
+are interface visualisations rather than independent measurements — the
+README is explicit about which.
 
 **[excel-word-jd-generator](https://github.com/Sunitha7S/excel-word-jd-generator)**
 A tool that turns rows in an Excel sheet into formatted Word documents. It
